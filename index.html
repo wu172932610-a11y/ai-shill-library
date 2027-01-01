@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Skill Library｜中文 AI 能力库</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#202938;font-family:Arial,"Microsoft YaHei",sans-serif}
+header{background:#17243a;color:white;padding:25px 18px}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#cbd5e1;font-size:14px}
+main{max-width:960px;margin:24px auto;padding:0 16px}
+.tabs{display:flex;gap:10px;margin-bottom:18px}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:#2563eb;color:white;font-size:14px}
+button.secondary{background:#e5eaf2;color:#263448}
+.search{display:flex;gap:8px;margin-bottom:12px}
+input{flex:1;min-width:0;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+.hint{color:#64748b;font-size:13px;margin-bottom:20px}
+.card{background:white;border:1px solid #e3e8ef;border-radius:12px;padding:18px;margin-bottom:13px}
+.card h3{margin:0 0 9px;font-size:17px}
+.card p{color:#526174;font-size:14px;line-height:1.6}
+.meta{font-size:12px;color:#64748b;margin:12px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions a{display:inline-block;text-decoration:none;background:#edf2f8;color:#263448;padding:9px 12px;border-radius:7px;font-size:13px}
+.actions button{padding:9px 12px}
+#status{color:#64748b;font-size:14px;margin:15px 0}
+footer{text-align:center;color:#94a3b8;font-size:12px;padding:35px 10px}
+@media(max-width:600px){header h1{font-size:21px}.search{flex-direction:column}.search button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<h1>AI Skill Library</h1>
+<p>中文 AI 能力库｜发现、理解和管理优秀的 AI 开源项目</p >
+</header>
+<main>
+<div class="tabs">
+<button onclick="showSearch()">发现项目</button>
+<button class="secondary" onclick="showFavorites()">我的收藏</button>
+</div>
+<section id="searchArea">
+<div class="search">
+<input id="keyword" placeholder="搜索 AI Skills、Agents、MCP..." />
+<button onclick="searchProjects()">搜索项目</button>
+</div>
+<div class="hint">搜索 GitHub 上的公开项目。支持英文关键词，例如 AI Agent、MCP、Claude Skills。</div>
+</section>
+<div id="status">输入关键词，开始发现 AI 项目。</div>
+<div id="results"></div>
+</main>
+<footer>AI Skill Library · 个人学习与管理工具</footer>
+<script>
+const results=document.getElementById("results");
+const statusBox=document.getElementById("status");
+const favoritesKey="ai-skill-library-favorites";
+
+function getFavorites(){
+ try{return JSON.parse(localStorage.getItem(favoritesKey)||"[]")}
+ catch(e){return []}
+}
+function saveFavorites(items){
+ localStorage.setItem(favoritesKey,JSON.stringify(items));
+}
+function showSearch(){
+ document.getElementById("searchArea").style.display="block";
+ results.innerHTML="";
+ statusBox.textContent="输入关键词，开始发现 AI 项目。";
+}
+function showFavorites(){
+ document.getElementById("searchArea").style.display="none";
+ renderProjects(getFavorites());
+ statusBox.textContent="我的收藏";
+}
+function toggleFavorite(item){
+ let list=getFavorites();
+ const exists=list.some(x=>x.full_name===item.full_name);
+ list=exists?list.filter(x=>x.full_name!==item.full_name):[...list,item];
+ saveFavorites(list);
+ if(document.getElementById("searchArea").style.display==="none"){
+  renderProjects(list);
+ }else{
+  const btn=document.getElementById("fav-"+CSS.escape(item.full_name));
+  if(btn)btn.textContent=exists?"☆ 收藏":"★ 已收藏";
+ }
+}
+function renderProjects(items){
+ results.innerHTML="";
+ if(!items.length){
+  results.innerHTML='<div class="card">暂时没有项目。可以先搜索，或收藏感兴趣的项目。</div>';
+  return;
+ }
+ items.forEach(item=>{
+  const saved=getFavorites().some(x=>x.full_name===item.full_name);
+  const card=document.createElement("div");
+  card.className="card";
+  const title=document.createElement("h3");
+  title.textContent=item.full_name||"未命名项目";
+  const desc=document.createElement("p");
+  desc.textContent=item.description||"项目作者暂未提供简介。";
+  const meta=document.createElement("div");
+  meta.className="meta";
+  meta.textContent="语言："+(item.language||"未注明")+" · ★ "+(item.stargazers_count||0);
+  const actions=document.createElement("div");
+  actions.className="actions";
+  const link=document.createElement("a");
+  link.href=item.html_url;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.textContent="查看 GitHub 原项目 ↗";
+  const fav=document.createElement("button");
+  fav.id="fav-"+item.full_name;
+  fav.textContent=saved?"★ 已收藏":"☆ 收藏";
+  fav.onclick=()=>toggleFavorite(item);
+  actions.append(link,fav);
+  card.append(title,desc,meta,actions);
+  results.append(card);
+ });
+}
+async function searchProjects(){
+ const keyword=document.getElementById("keyword").value.trim();
+ if(!keyword){statusBox.textContent="请先输入搜索关键词。";return;}
+ statusBox.textContent="正在搜索 GitHub，请稍候...";
+ results.innerHTML="";
+ try{
+  const url="https://api.github.com/search/repositories?q="+encodeURIComponent(keyword)+"&sort=stars&order=desc&per_page=20";
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("GitHub 返回状态："+response.status);
+  const data=await response.json();
+  statusBox.textContent="找到 "+data.total_count+" 个项目，当前显示前 "+data.items.length+" 个。";
+  renderProjects(data.items);
+ }catch(error){
+  statusBox.textContent="搜索失败。请检查网络，稍后重试。错误："+error.message;
+ }
+}
+document.getElementById("keyword").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchProjects();
+});
+</script>
+</body>
+</html>
