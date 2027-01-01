@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Skill Library｜中文 AI 能力库</title>
 <style>
 *{box-sizing:border-box}
@@ -12,20 +12,24 @@ header{background:#17243a;color:white;padding:25px 18px}
 header h1{margin:0 0 8px;font-size:25px}
 header p{margin:0;color:#cbd5e1;font-size:14px}
 main{max-width:960px;margin:24px auto;padding:0 16px}
-.tabs{display:flex;gap:10px;margin-bottom:18px}
+.tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
 button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:#2563eb;color:white;font-size:14px}
 button.secondary{background:#e5eaf2;color:#263448}
+input{width:100%;min-width:0;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
 .search{display:flex;gap:8px;margin-bottom:12px}
-input{flex:1;min-width:0;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-.hint{color:#64748b;font-size:13px;margin-bottom:20px}
+.search input{flex:1}
+.hint,.meta{color:#64748b;font-size:13px}
+#status{color:#64748b;font-size:14px;margin:15px 0}
 .card{background:white;border:1px solid #e3e8ef;border-radius:12px;padding:18px;margin-bottom:13px}
-.card h3{margin:0 0 9px;font-size:17px}
-.card p{color:#526174;font-size:14px;line-height:1.6}
-.meta{font-size:12px;color:#64748b;margin:12px 0}
+.card h3{margin:0 0 9px;font-size:17px;overflow-wrap:anywhere}
+.card p{color:#526174;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.meta{margin:12px 0}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .actions a{display:inline-block;text-decoration:none;background:#edf2f8;color:#263448;padding:9px 12px;border-radius:7px;font-size:13px}
 .actions button{padding:9px 12px}
-#status{color:#64748b;font-size:14px;margin:15px 0}
+#detail{display:none}
+.detail-title{font-size:23px;overflow-wrap:anywhere}
+#readme{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:15px;max-height:650px;overflow:auto}
 footer{text-align:center;color:#94a3b8;font-size:12px;padding:35px 10px}
 @media(max-width:600px){header h1{font-size:21px}.search{flex-direction:column}.search button{width:100%}}
 </style>
@@ -35,26 +39,52 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:35px 10px}
 <h1>AI Skill Library</h1>
 <p>中文 AI 能力库｜发现、理解和管理优秀的 AI 开源项目</p >
 </header>
+
 <main>
+<div id="home">
 <div class="tabs">
 <button onclick="showSearch()">发现项目</button>
 <button class="secondary" onclick="showFavorites()">我的收藏</button>
 </div>
 <section id="searchArea">
 <div class="search">
-<input id="keyword" placeholder="搜索 AI Skills、Agents、MCP..." />
+<input id="keyword" placeholder="搜索 AI Skills、Agents、MCP...">
 <button onclick="searchProjects()">搜索项目</button>
 </div>
-<div class="hint">搜索 GitHub 上的公开项目。支持英文关键词，例如 AI Agent、MCP、Claude Skills。</div>
+<div class="hint">搜索 GitHub 公开项目。可输入 AI Agent、MCP、Claude Skills 等英文关键词。</div>
 </section>
 <div id="status">输入关键词，开始发现 AI 项目。</div>
 <div id="results"></div>
+</div>
+
+<section id="detail">
+<button class="secondary" onclick="backToHome()">← 返回项目列表</button>
+<div class="card" style="margin-top:15px">
+<h2 class="detail-title" id="detailName"></h2>
+<p id="detailDescription"></p >
+<div class="meta" id="detailMeta"></div>
+<div class="actions">
+<a id="originalLink" target="_blank" rel="noopener noreferrer">查看 GitHub 原项目 ↗</a >
+<button id="detailFavorite" onclick="toggleDetailFavorite()">☆ 收藏</button>
+</div>
+</div>
+
+<div class="card">
+<h3>README.md（项目说明文件）</h3>
+<p class="hint">以下内容从 GitHub 公开仓库读取，保留原始英文和 Markdown 文本。</p >
+<div id="readme">正在读取 README...</div>
+</div>
+</section>
 </main>
+
 <footer>AI Skill Library · 个人学习与管理工具</footer>
+
 <script>
 const results=document.getElementById("results");
 const statusBox=document.getElementById("status");
 const favoritesKey="ai-skill-library-favorites";
+let currentItem=null;
+let lastResults=[];
 
 function getFavorites(){
  try{return JSON.parse(localStorage.getItem(favoritesKey)||"[]")}
@@ -64,14 +94,22 @@ function saveFavorites(items){
  localStorage.setItem(favoritesKey,JSON.stringify(items));
 }
 function showSearch(){
+ document.getElementById("home").style.display="block";
+ document.getElementById("detail").style.display="none";
  document.getElementById("searchArea").style.display="block";
  results.innerHTML="";
  statusBox.textContent="输入关键词，开始发现 AI 项目。";
 }
 function showFavorites(){
+ document.getElementById("home").style.display="block";
+ document.getElementById("detail").style.display="none";
  document.getElementById("searchArea").style.display="none";
- renderProjects(getFavorites());
  statusBox.textContent="我的收藏";
+ renderProjects(getFavorites());
+}
+function backToHome(){
+ document.getElementById("detail").style.display="none";
+ document.getElementById("home").style.display="block";
 }
 function toggleFavorite(item){
  let list=getFavorites();
@@ -81,11 +119,20 @@ function toggleFavorite(item){
  if(document.getElementById("searchArea").style.display==="none"){
   renderProjects(list);
  }else{
-  const btn=document.getElementById("fav-"+CSS.escape(item.full_name));
-  if(btn)btn.textContent=exists?"☆ 收藏":"★ 已收藏";
+  renderProjects(lastResults);
  }
 }
+function toggleDetailFavorite(){
+ if(!currentItem)return;
+ toggleFavorite(currentItem);
+ updateDetailFavorite();
+}
+function updateDetailFavorite(){
+ const saved=getFavorites().some(x=>x.full_name===currentItem.full_name);
+ document.getElementById("detailFavorite").textContent=saved?"★ 已收藏":"☆ 收藏";
+}
 function renderProjects(items){
+ lastResults=items;
  results.innerHTML="";
  if(!items.length){
   results.innerHTML='<div class="card">暂时没有项目。可以先搜索，或收藏感兴趣的项目。</div>';
@@ -104,16 +151,23 @@ function renderProjects(items){
   meta.textContent="语言："+(item.language||"未注明")+" · ★ "+(item.stargazers_count||0);
   const actions=document.createElement("div");
   actions.className="actions";
+
+  const detailButton=document.createElement("button");
+  detailButton.textContent="项目详情";
+  detailButton.onclick=()=>openDetail(item);
+
   const link=document.createElement("a");
   link.href=item.html_url;
   link.target="_blank";
   link.rel="noopener noreferrer";
   link.textContent="查看 GitHub 原项目 ↗";
+
   const fav=document.createElement("button");
-  fav.id="fav-"+item.full_name;
+  fav.className="secondary";
   fav.textContent=saved?"★ 已收藏":"☆ 收藏";
   fav.onclick=()=>toggleFavorite(item);
-  actions.append(link,fav);
+
+  actions.append(detailButton,link,fav);
   card.append(title,desc,meta,actions);
   results.append(card);
  });
@@ -132,6 +186,40 @@ async function searchProjects(){
   renderProjects(data.items);
  }catch(error){
   statusBox.textContent="搜索失败。请检查网络，稍后重试。错误："+error.message;
+ }
+}
+async function openDetail(item){
+ currentItem=item;
+ document.getElementById("home").style.display="none";
+ document.getElementById("detail").style.display="block";
+ document.getElementById("detailName").textContent=item.full_name;
+ document.getElementById("detailDescription").textContent=item.description||"项目作者暂未提供简介。";
+ document.getElementById("detailMeta").textContent=
+ "语言："+(item.language||"未注明")+" · ★ "+(item.stargazers_count||0);
+ document.getElementById("originalLink").href=item.html_url;
+ updateDetailFavorite();
+
+ const readme=document.getElementById("readme");
+ readme.textContent="正在读取 README，请稍候...";
+ try{
+  const response=await fetch("https://api.github.com/repos/"+item.full_name+"/readme",{
+   headers:{Accept:"application/vnd.github+json"}
+  });
+  if(!response.ok){
+   if(response.status===404)throw new Error("这个项目没有找到 README 文件。");
+   if(response.status===403)throw new Error("GitHub API 请求次数可能已达到限制，请稍后再试。");
+   throw new Error("GitHub 返回状态："+response.status);
+  }
+  const data=await response.json();
+  const binary=atob(data.content.replace(/\s/g,""));
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  const content=new TextDecoder("utf-8").decode(bytes);
+  if(currentItem!==item)return;
+  readme.textContent=content||"README 文件内容为空。";
+ }catch(error){
+  if(currentItem!==item)return;
+  readme.textContent="读取失败："+error.message+
+  "\n\n你仍然可以点击上方的“查看 GitHub 原项目”阅读完整资料。";
  }
 }
 document.getElementById("keyword").addEventListener("keydown",e=>{
