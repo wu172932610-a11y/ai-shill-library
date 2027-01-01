@@ -1,98 +1,316 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17243a">
 <title>AI Skill Library｜中文 AI 能力库</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7fb;color:#202938;font-family:Arial,"Microsoft YaHei",sans-serif}
-header{background:#17243a;color:white;padding:25px 18px}
+body{
+ margin:0;
+ background:#f5f7fb;
+ color:#202938;
+ font-family:Arial,"Microsoft YaHei",sans-serif;
+}
+header{
+ background:#17243a;
+ color:white;
+ padding:25px 18px;
+}
 header h1{margin:0 0 8px;font-size:25px}
 header p{margin:0;color:#cbd5e1;font-size:14px}
-main{max-width:960px;margin:24px auto;padding:0 16px}
+main{max-width:1000px;margin:24px auto;padding:0 16px}
 .tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
-button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:#2563eb;color:white;font-size:14px}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:8px;
+ padding:11px 16px;
+ background:#2563eb;
+ color:white;
+ font-size:14px;
+}
+button:disabled{opacity:.55;cursor:not-allowed}
 button.secondary{background:#e5eaf2;color:#263448}
-input{width:100%;min-width:0;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+input{
+ width:100%;
+ min-width:0;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:15px;
+}
 .search{display:flex;gap:8px;margin-bottom:12px}
 .search input{flex:1}
 .hint,.meta{color:#64748b;font-size:13px}
 #status{color:#64748b;font-size:14px;margin:15px 0}
-.card{background:white;border:1px solid #e3e8ef;border-radius:12px;padding:18px;margin-bottom:13px}
+.card{
+ background:white;
+ border:1px solid #e3e8ef;
+ border-radius:12px;
+ padding:18px;
+ margin-bottom:13px;
+}
 .card h3{margin:0 0 9px;font-size:17px;overflow-wrap:anywhere}
 .card p{color:#526174;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 .meta{margin:12px 0}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions a{display:inline-block;text-decoration:none;background:#edf2f8;color:#263448;padding:9px 12px;border-radius:7px;font-size:13px}
+.actions a{
+ display:inline-block;
+ text-decoration:none;
+ background:#edf2f8;
+ color:#263448;
+ padding:9px 12px;
+ border-radius:7px;
+ font-size:13px;
+}
 .actions button{padding:9px 12px}
 #detail{display:none}
 .detail-title{font-size:23px;overflow-wrap:anywhere}
-#readme{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:15px;max-height:650px;overflow:auto}
-footer{text-align:center;color:#94a3b8;font-size:12px;padding:35px 10px}
-@media(max-width:600px){header h1{font-size:21px}.search{flex-direction:column}.search button{width:100%}}
+.detail-description{line-height:1.7}
+.readme-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}
+#readmeToc{
+ position:sticky;
+ top:12px;
+ align-self:start;
+ max-height:70vh;
+ overflow:auto;
+ background:#f8fafc;
+ border:1px solid #e2e8f0;
+ border-radius:9px;
+ padding:13px;
+}
+#readmeToc h4{margin:0 0 10px;font-size:14px}
+#readmeToc a{
+ display:block;
+ color:#475569;
+ text-decoration:none;
+ font-size:12px;
+ line-height:1.5;
+ padding:4px 0;
+ overflow-wrap:anywhere;
+}
+#readmeToc a:hover{color:#2563eb}
+#readmeToc .toc-h2{padding-left:10px}
+#readmeToc .toc-h3{padding-left:20px}
+#readme{
+ min-width:0;
+ overflow-wrap:anywhere;
+ line-height:1.75;
+ font-size:14px;
+ color:#334155;
+}
+#readme h1,#readme h2,#readme h3,#readme h4{
+ color:#17243a;
+ line-height:1.4;
+ margin:25px 0 12px;
+ scroll-margin-top:15px;
+}
+#readme h1{font-size:25px;border-bottom:1px solid #e2e8f0;padding-bottom:10px}
+#readme h2{font-size:21px;border-bottom:1px solid #e2e8f0;padding-bottom:8px}
+#readme h3{font-size:18px}
+#readme p{margin:12px 0}
+#readme a{color:#2563eb;overflow-wrap:anywhere}
+#readme img{max-width:100%;height:auto;border-radius:7px}
+#readme pre{
+ overflow:auto;
+ background:#17243a;
+ color:#e2e8f0;
+ padding:15px;
+ border-radius:9px;
+ font-size:13px;
+ line-height:1.6;
+}
+#readme code{
+ font-family:Consolas,monospace;
+ font-size:.9em;
+}
+#readme :not(pre)>code{
+ background:#edf2f8;
+ padding:2px 5px;
+ border-radius:4px;
+ color:#be123c;
+}
+#readme blockquote{
+ margin:14px 0;
+ padding:5px 14px;
+ border-left:4px solid #94a3b8;
+ color:#64748b;
+ background:#f8fafc;
+}
+#readme table{
+ display:block;
+ width:100%;
+ overflow-x:auto;
+ border-collapse:collapse;
+}
+#readme th,#readme td{
+ border:1px solid #dbe2ea;
+ padding:8px 10px;
+ text-align:left;
+}
+#readme th{background:#f1f5f9}
+#readme li{margin:5px 0}
+#readme hr{border:0;border-top:1px solid #e2e8f0;margin:22px 0}
+.readme-toolbar{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:13px;
+}
+#rawReadme{
+ display:none;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ line-height:1.6;
+ font-size:13px;
+ color:#334155;
+ background:#f8fafc;
+ border:1px solid #e2e8f0;
+ border-radius:9px;
+ padding:15px;
+ max-height:650px;
+ overflow:auto;
+}
+footer{
+ text-align:center;
+ color:#94a3b8;
+ font-size:12px;
+ padding:35px 10px;
+}
+.empty{
+ background:white;
+ border:1px solid #e3e8ef;
+ border-radius:12px;
+ padding:20px;
+ color:#64748b;
+ font-size:14px;
+}
+@media(max-width:700px){
+ header h1{font-size:21px}
+ .search{flex-direction:column}
+ .search button{width:100%}
+ .readme-layout{grid-template-columns:1fr}
+ #readmeToc{position:static;max-height:220px}
+ #readme h1{font-size:22px}
+ #readme h2{font-size:19px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>AI Skill Library</h1>
-<p>中文 AI 能力库｜发现、理解和管理优秀的 AI 开源项目</p >
+ <h1>AI Skill Library</h1>
+ <p>中文 AI 能力库｜发现、理解和管理优秀的 AI 开源项目</p>
 </header>
 
 <main>
+
 <div id="home">
-<div class="tabs">
-<button onclick="showSearch()">发现项目</button>
-<button class="secondary" onclick="showFavorites()">我的收藏</button>
-</div>
-<section id="searchArea">
-<div class="search">
-<input id="keyword" placeholder="搜索 AI Skills、Agents、MCP...">
-<button onclick="searchProjects()">搜索项目</button>
-</div>
-<div class="hint">搜索 GitHub 公开项目。可输入 AI Agent、MCP、Claude Skills 等英文关键词。</div>
-</section>
-<div id="status">输入关键词，开始发现 AI 项目。</div>
-<div id="results"></div>
+
+ <div class="tabs">
+  <button onclick="showSearch()">发现项目</button>
+  <button class="secondary" onclick="showFavorites()">我的收藏</button>
+ </div>
+
+ <section id="searchArea">
+  <div class="search">
+   <input id="keyword" placeholder="搜索 AI Skills、Agents、MCP...">
+   <button id="searchButton" onclick="searchProjects()">搜索项目</button>
+  </div>
+  <div class="hint">
+   搜索 GitHub 公开项目。可以输入 AI Agent、MCP、Claude Skills、OpenClaw 等关键词。
+  </div>
+ </section>
+
+ <div id="status">输入关键词，开始发现 AI 项目。</div>
+ <div id="results"></div>
+
 </div>
 
 <section id="detail">
-<button class="secondary" onclick="backToHome()">← 返回项目列表</button>
-<div class="card" style="margin-top:15px">
-<h2 class="detail-title" id="detailName"></h2>
-<p id="detailDescription"></p >
-<div class="meta" id="detailMeta"></div>
-<div class="actions">
-<a id="originalLink" target="_blank" rel="noopener noreferrer">查看 GitHub 原项目 ↗</a >
-<button id="detailFavorite" onclick="toggleDetailFavorite()">☆ 收藏</button>
-</div>
-</div>
 
-<div class="card">
-<h3>README.md（项目说明文件）</h3>
-<p class="hint">以下内容从 GitHub 公开仓库读取，保留原始英文和 Markdown 文本。</p >
-<div id="readme">正在读取 README...</div>
-</div>
+ <button class="secondary" onclick="backToHome()">← 返回项目列表</button>
+
+ <div class="card" style="margin-top:15px">
+  <h2 class="detail-title" id="detailName"></h2>
+  <p class="detail-description" id="detailDescription"></p>
+  <div class="meta" id="detailMeta"></div>
+
+  <div class="actions">
+   <a id="originalLink" target="_blank" rel="noopener noreferrer">查看 GitHub 原项目 ↗</a>
+   <button id="detailFavorite" onclick="toggleDetailFavorite()">☆ 收藏</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>README.md（项目说明文件）</h3>
+  <p class="hint">
+   自动读取 GitHub 项目说明，支持 Markdown 排版、代码块、表格和标题目录。
+  </p>
+
+  <div class="readme-toolbar">
+   <button class="secondary" onclick="showRenderedReadme()">排版阅读</button>
+   <button class="secondary" onclick="showRawReadme()">查看原始文本</button>
+  </div>
+
+  <div id="readmeStatus" class="hint">等待读取 README...</div>
+
+  <div id="readmeArea" style="display:none">
+   <div class="readme-layout">
+    <aside id="readmeToc">
+     <h4>本文目录</h4>
+     <div id="tocLinks"></div>
+    </aside>
+    <article id="readme"></article>
+   </div>
+  </div>
+
+  <pre id="rawReadme"></pre>
+ </div>
+
 </section>
+
 </main>
 
 <footer>AI Skill Library · 个人学习与管理工具</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
 <script>
+"use strict";
+
 const results=document.getElementById("results");
 const statusBox=document.getElementById("status");
 const favoritesKey="ai-skill-library-favorites";
+
 let currentItem=null;
 let lastResults=[];
+let currentReadme="";
+let currentReadmeUrl="";
+let currentReadmeToken=0;
 
 function getFavorites(){
- try{return JSON.parse(localStorage.getItem(favoritesKey)||"[]")}
- catch(e){return []}
+ try{
+  const data=JSON.parse(localStorage.getItem(favoritesKey)||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){
+  return [];
+ }
 }
+
 function saveFavorites(items){
- localStorage.setItem(favoritesKey,JSON.stringify(items));
+ try{
+  localStorage.setItem(favoritesKey,JSON.stringify(items));
+ }catch(e){
+  alert("浏览器无法保存收藏，请检查存储空间或浏览器设置。");
+ }
 }
+
 function showSearch(){
  document.getElementById("home").style.display="block";
  document.getElementById("detail").style.display="none";
@@ -100,6 +318,7 @@ function showSearch(){
  results.innerHTML="";
  statusBox.textContent="输入关键词，开始发现 AI 项目。";
 }
+
 function showFavorites(){
  document.getElementById("home").style.display="block";
  document.getElementById("detail").style.display="none";
@@ -107,48 +326,80 @@ function showFavorites(){
  statusBox.textContent="我的收藏";
  renderProjects(getFavorites());
 }
+
 function backToHome(){
  document.getElementById("detail").style.display="none";
  document.getElementById("home").style.display="block";
 }
+
 function toggleFavorite(item){
  let list=getFavorites();
+
  const exists=list.some(x=>x.full_name===item.full_name);
- list=exists?list.filter(x=>x.full_name!==item.full_name):[...list,item];
+
+ list=exists
+  ?list.filter(x=>x.full_name!==item.full_name)
+  :[...list,item];
+
  saveFavorites(list);
+
  if(document.getElementById("searchArea").style.display==="none"){
   renderProjects(list);
  }else{
   renderProjects(lastResults);
  }
+
+ if(currentItem && currentItem.full_name===item.full_name){
+  updateDetailFavorite();
+ }
 }
+
 function toggleDetailFavorite(){
  if(!currentItem)return;
  toggleFavorite(currentItem);
- updateDetailFavorite();
 }
+
 function updateDetailFavorite(){
- const saved=getFavorites().some(x=>x.full_name===currentItem.full_name);
- document.getElementById("detailFavorite").textContent=saved?"★ 已收藏":"☆ 收藏";
+ if(!currentItem)return;
+
+ const saved=getFavorites().some(
+  x=>x.full_name===currentItem.full_name
+ );
+
+ document.getElementById("detailFavorite").textContent=
+  saved?"★ 已收藏":"☆ 收藏";
 }
+
 function renderProjects(items){
  lastResults=items;
  results.innerHTML="";
+
  if(!items.length){
-  results.innerHTML='<div class="card">暂时没有项目。可以先搜索，或收藏感兴趣的项目。</div>';
+  results.innerHTML=
+   '<div class="empty">暂时没有项目。可以尝试其他关键词，或搜索发现新项目。</div>';
   return;
  }
+
  items.forEach(item=>{
-  const saved=getFavorites().some(x=>x.full_name===item.full_name);
+  const saved=getFavorites().some(
+   x=>x.full_name===item.full_name
+  );
+
   const card=document.createElement("div");
   card.className="card";
+
   const title=document.createElement("h3");
   title.textContent=item.full_name||"未命名项目";
+
   const desc=document.createElement("p");
   desc.textContent=item.description||"项目作者暂未提供简介。";
+
   const meta=document.createElement("div");
   meta.className="meta";
-  meta.textContent="语言："+(item.language||"未注明")+" · ★ "+(item.stargazers_count||0);
+  meta.textContent=
+   "语言："+(item.language||"未注明")+
+   " · ★ "+(item.stargazers_count||0);
+
   const actions=document.createElement("div");
   actions.className="actions";
 
@@ -170,61 +421,305 @@ function renderProjects(items){
   actions.append(detailButton,link,fav);
   card.append(title,desc,meta,actions);
   results.append(card);
- });
 }
+
 async function searchProjects(){
  const keyword=document.getElementById("keyword").value.trim();
- if(!keyword){statusBox.textContent="请先输入搜索关键词。";return;}
+
+ if(!keyword){
+  statusBox.textContent="请先输入搜索关键词。";
+  return;
+ }
+
+ const searchButton=document.getElementById("searchButton");
+ searchButton.disabled=true;
  statusBox.textContent="正在搜索 GitHub，请稍候...";
  results.innerHTML="";
- try{
-  const url="https://api.github.com/search/repositories?q="+encodeURIComponent(keyword)+"&sort=stars&order=desc&per_page=20";
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("GitHub 返回状态："+response.status);
-  const data=await response.json();
-  statusBox.textContent="找到 "+data.total_count+" 个项目，当前显示前 "+data.items.length+" 个。";
-  renderProjects(data.items);
- }catch(error){
-  statusBox.textContent="搜索失败。请检查网络，稍后重试。错误："+error.message;
- }
-}
-async function openDetail(item){
- currentItem=item;
- document.getElementById("home").style.display="none";
- document.getElementById("detail").style.display="block";
- document.getElementById("detailName").textContent=item.full_name;
- document.getElementById("detailDescription").textContent=item.description||"项目作者暂未提供简介。";
- document.getElementById("detailMeta").textContent=
- "语言："+(item.language||"未注明")+" · ★ "+(item.stargazers_count||0);
- document.getElementById("originalLink").href=item.html_url;
- updateDetailFavorite();
 
- const readme=document.getElementById("readme");
- readme.textContent="正在读取 README，请稍候...";
  try{
-  const response=await fetch("https://api.github.com/repos/"+item.full_name+"/readme",{
+  const url=
+   "https://api.github.com/search/repositories?q="+
+   encodeURIComponent(keyword)+
+   "&sort=stars&order=desc&per_page=20";
+
+  const response=await fetch(url,{
    headers:{Accept:"application/vnd.github+json"}
   });
+
+  if(response.status===403){
+   throw new Error("GitHub API 请求次数可能已达到限制，请稍后再试。");
+  }
+
   if(!response.ok){
-   if(response.status===404)throw new Error("这个项目没有找到 README 文件。");
-   if(response.status===403)throw new Error("GitHub API 请求次数可能已达到限制，请稍后再试。");
    throw new Error("GitHub 返回状态："+response.status);
   }
+
   const data=await response.json();
-  const binary=atob(data.content.replace(/\s/g,""));
-  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-  const content=new TextDecoder("utf-8").decode(bytes);
-  if(currentItem!==item)return;
-  readme.textContent=content||"README 文件内容为空。";
+
+  statusBox.textContent=
+   "找到 "+data.total_count+
+   " 个项目，当前显示前 "+data.items.length+" 个。";
+
+  renderProjects(data.items);
+
  }catch(error){
-  if(currentItem!==item)return;
-  readme.textContent="读取失败："+error.message+
-  "\n\n你仍然可以点击上方的“查看 GitHub 原项目”阅读完整资料。";
+  statusBox.textContent=
+   "搜索失败："+error.message+
+   "。请检查网络连接，稍后重试。";
+ }finally{
+  searchButton.disabled=false;
  }
 }
+
+function decodeBase64Utf8(value){
+ const binary=atob(value.replace(/\s/g,""));
+ const bytes=Uint8Array.from(
+  binary,
+  c=>c.charCodeAt(0)
+ );
+ return new TextDecoder("utf-8").decode(bytes);
+}
+
+function makeHeadingId(text,usedIds){
+ let id=text
+  .toLowerCase()
+  .trim()
+  .replace(/<[^>]*>/g,"")
+  .replace(/[^\p{L}\p{N}\s-]/gu,"")
+  .replace(/\s+/g,"-")
+  .replace(/-+/g,"-");
+
+ if(!id)id="section";
+
+ const base=id;
+ let count=1;
+
+ while(usedIds.has(id)){
+  id=base+"-"+count;
+  count++;
+ }
+
+ usedIds.add(id);
+ return id;
+}
+
+function renderReadmeMarkdown(markdown){
+ const readme=document.getElementById("readme");
+ const tocLinks=document.getElementById("tocLinks");
+
+ if(typeof marked==="undefined" ||
+    typeof DOMPurify==="undefined"){
+  throw new Error("Markdown 排版组件加载失败。");
+ }
+
+ marked.setOptions({
+  gfm:true,
+  breaks:false
+ });
+
+ const rawHtml=marked.parse(markdown);
+
+ const cleanHtml=DOMPurify.sanitize(rawHtml,{
+  USE_PROFILES:{html:true},
+  FORBID_TAGS:[
+   "script","style","iframe","object",
+   "embed","form","input","button"
+  ],
+  FORBID_ATTR:[
+   "onerror","onload","onclick","onmouseover"
+  ]
+ });
+
+ readme.innerHTML=cleanHtml;
+
+ const headings=readme.querySelectorAll("h1,h2,h3");
+ const usedIds=new Set();
+ tocLinks.innerHTML="";
+
+ headings.forEach(heading=>{
+  const id=makeHeadingId(heading.textContent,usedIds);
+  heading.id=id;
+
+  const link=document.createElement("a");
+  link.href="#"+id;
+  link.textContent=heading.textContent;
+  link.className=
+   heading.tagName==="H1"?"toc-h1":
+   heading.tagName==="H2"?"toc-h2":"toc-h3";
+
+  tocLinks.append(link);
+ });
+
+ if(!headings.length){
+  tocLinks.textContent="本文没有可用的标题目录。";
+ }
+
+ readme.querySelectorAll("a").forEach(link=>{
+  const href=link.getAttribute("href")||"";
+
+  if(href.startsWith("#")){
+   link.addEventListener("click",event=>{
+    const target=document.getElementById(
+     decodeURIComponent(href.slice(1))
+    );
+
+    if(target){
+     event.preventDefault();
+     target.scrollIntoView({behavior:"smooth"});
+    }
+   });
+   return;
+  }
+
+  try{
+   const url=new URL(href,window.location.href);
+
+   if(url.protocol!=="https:" &&
+      url.protocol!=="http:"){
+    link.removeAttribute("href");
+    return;
+   }
+
+   link.setAttribute("target","_blank");
+   link.setAttribute("rel","noopener noreferrer nofollow");
+
+  }catch(e){
+   link.removeAttribute("href");
+  }
+ });
+
+ readme.querySelectorAll("img").forEach(img=>{
+  const src=img.getAttribute("src")||"";
+
+  try{
+   const url=new URL(src,currentReadmeUrl);
+
+   if(url.protocol!=="https:"){
+    img.remove();
+    return;
+   }
+
+   img.setAttribute("loading","lazy");
+   img.setAttribute("referrerpolicy","no-referrer");
+
+  }catch(e){
+   img.remove();
+  }
+ });
+}
+
+function showRenderedReadme(){
+ document.getElementById("readmeArea").style.display="block";
+ document.getElementById("rawReadme").style.display="none";
+}
+
+function showRawReadme(){
+ document.getElementById("readmeArea").style.display="none";
+ document.getElementById("rawReadme").style.display="block";
+}
+
+async function openDetail(item){
+ currentItem=item;
+ const token=++currentReadmeToken;
+
+ document.getElementById("home").style.display="none";
+ document.getElementById("detail").style.display="block";
+
+ document.getElementById("detailName").textContent=
+  item.full_name||"未命名项目";
+
+ document.getElementById("detailDescription").textContent=
+  item.description||"项目作者暂未提供简介。";
+
+ document.getElementById("detailMeta").textContent=
+  "语言："+(item.language||"未注明")+
+  " · ★ "+(item.stargazers_count||0);
+
+ document.getElementById("originalLink").href=item.html_url;
+
+ updateDetailFavorite();
+
+ const readmeStatus=document.getElementById("readmeStatus");
+ const readme=document.getElementById("readme");
+ const rawReadme=document.getElementById("rawReadme");
+
+ document.getElementById("readmeArea").style.display="none";
+ rawReadme.style.display="none";
+ document.getElementById("tocLinks").innerHTML="";
+
+ readme.innerHTML="";
+ rawReadme.textContent="";
+
+ readmeStatus.textContent="正在读取 README，请稍候...";
+
+ try{
+  const apiUrl=
+   "https://api.github.com/repos/"+
+   encodeURIComponent(item.full_name)+
+   "/readme";
+
+  const response=await fetch(apiUrl,{
+   headers:{Accept:"application/vnd.github+json"}
+  });
+
+  if(token!==currentReadmeToken)return;
+
+  if(response.status===404){
+   throw new Error("这个项目没有找到 README 文件。");
+  }
+
+  if(response.status===403){
+   throw new Error("GitHub API 请求次数可能已达到限制，请稍后再试。");
+  }
+
+  if(!response.ok){
+   throw new Error("GitHub 返回状态："+response.status);
+  }
+
+  const data=await response.json();
+
+  const content=decodeBase64Utf8(data.content||"");
+
+  if(token!==currentReadmeToken)return;
+
+  currentReadme=content;
+  currentReadmeUrl=data.html_url||item.html_url;
+
+  rawReadme.textContent=content||"README 文件内容为空。";
+
+  try{
+   renderReadmeMarkdown(content);
+   readmeStatus.textContent="README 已加载，可以排版阅读或查看原始文本。";
+   showRenderedReadme();
+
+  }catch(markdownError){
+   readmeStatus.textContent=
+    "Markdown 排版组件加载失败，已切换为原始文本。原因："+markdownError.message;
+
+   showRawReadme();
+  }
+
+ }catch(error){
+  if(token!==currentReadmeToken)return;
+
+  readmeStatus.textContent="读取失败："+error.message;
+
+  rawReadme.textContent=
+   "无法读取 README。\n\n"+
+   error.message+
+   "\n\n你仍然可以点击上方的“查看 GitHub 原项目”阅读完整资料。";
+
+  showRawReadme();
+ }
+}
+
 document.getElementById("keyword").addEventListener("keydown",e=>{
- if(e.key==="Enter")searchProjects();
+ if(e.key==="Enter"){
+  searchProjects();
+ }
 });
+
 </script>
+
 </body>
 </html>
